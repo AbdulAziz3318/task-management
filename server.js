@@ -10,6 +10,7 @@ const taskRoutes = require('./routes/taskRoutes')
 const app = express()
 
 // Middleware
+<<<<<<< HEAD
 const allowedOrigins = [
   "http://localhost:5173",
   process.env.FRONTEND_URL,
@@ -20,6 +21,9 @@ app.use(
     origin: allowedOrigins,
   })
 );
+=======
+app.use(cors())
+>>>>>>> f33b4eeca3a31608371e4f96421e428f8b245197
 app.use(express.json({ limit: '10kb' }))
 
 // Health-check endpoint
