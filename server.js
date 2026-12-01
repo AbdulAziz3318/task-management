@@ -10,41 +10,39 @@ const taskRoutes = require('./routes/taskRoutes')
 
 const app = express()
 
-// CORS configuration
 const allowedOrigins = [
   'http://localhost:5173',
   process.env.FRONTEND_URL,
 ].filter(Boolean)
 
-app.use(cors({
+const corsOptions = {
   origin: allowedOrigins,
-}))
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+}
+
+app.use(cors(corsOptions))
 
 app.use(express.json({ limit: '10kb' }))
 
-// Health-check endpoint
 app.get('/', (req, res) => {
   res.status(200).json({
     message: 'Task Management API is running',
   })
 })
 
-// API routes
 app.use('/api/auth', authRoutes)
 app.use('/api/tasks', taskRoutes)
 
-// Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({
     message: 'Route not found',
   })
 })
 
-// Centralized error handling
 app.use((err, req, res, next) => {
-  if (res.headersSent) {
-    return next(err)
-  }
+  if (res.headersSent) return next(err)
 
   if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
     return res.status(400).json({
@@ -71,7 +69,6 @@ app.use((err, req, res, next) => {
   })
 })
 
-// Start server
 const startServer = async () => {
   if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) {
     console.error('MONGODB_URI and JWT_SECRET must be configured')
