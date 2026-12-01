@@ -10,14 +10,23 @@ const taskRoutes = require('./routes/taskRoutes')
 
 const app = express()
 
-const corsOptions = {
-  origin: 'https://task-management-3-tau.vercel.app',
+const allowedOrigins = [
+  'https://task-management-3-tau.vercel.app',
+  'http://localhost:5173',
+]
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true)
+    }
+
+    return callback(new Error(`Origin not allowed by CORS: ${origin}`))
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
-}
-
-app.use(cors(corsOptions))
+}))
 
 app.use(express.json({ limit: '10kb' }))
 
@@ -27,7 +36,6 @@ app.get('/', (req, res) => {
   })
 })
 
-app.use(express.json({ limit: '10kb' }))
 app.use('/api/auth', authRoutes)
 app.use('/api/tasks', taskRoutes)
 
