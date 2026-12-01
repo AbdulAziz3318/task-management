@@ -16,11 +16,9 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
 ].filter(Boolean)
 
-app.use(
-  cors({
-    origin: allowedOrigins,
-  })
-)
+app.use(cors({
+  origin: allowedOrigins,
+}))
 
 app.use(express.json({ limit: '10kb' }))
 
