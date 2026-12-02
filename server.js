@@ -7,7 +7,9 @@ const cors = require('cors')
 const connectDB = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
 const taskRoutes = require('./routes/taskRoutes')
+const projectRoutes = require('./routes/projectRoutes');
 
+const userRoutes = require('./routes/userRoutes');
 const app = express()
 
 const allowedOrigins = [
@@ -36,9 +38,10 @@ app.get('/', (req, res) => {
   })
 })
 
-app.use('/api/auth', authRoutes)
-app.use('/api/tasks', taskRoutes)
-
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/projects', projectRoutes);
 app.use((req, res) => {
   res.status(404).json({
     message: 'Route not found',

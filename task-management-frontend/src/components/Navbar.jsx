@@ -26,6 +26,10 @@ function Navbar() {
           Dashboard
         </Link>
 
+        <Link to="/projects" className="nav-link">
+  Projects
+</Link>
+
         <Link to="/tasks/new" className="nav-link">
           Create Task
         </Link>

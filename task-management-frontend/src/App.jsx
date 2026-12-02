@@ -6,7 +6,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import TaskForm from "./pages/TaskForm";
 import TaskDetails from "./pages/TaskDetails";
-
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -22,6 +23,9 @@ function App() {
         <Route path="/tasks/new" element={<TaskForm />} />
         <Route path="/tasks/:id/edit" element={<TaskForm />} />
         <Route path="/tasks/:id" element={<TaskDetails />} />
+
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:id" element={<ProjectDetails />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/tasks" replace />} />

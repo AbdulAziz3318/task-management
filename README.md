@@ -1,94 +1,307 @@
 
-# TaskFlow - Task Management Application
+# TaskFlow – Full-Stack Task & Project Management Application
 
-A responsive task management application built using React. It connects to a REST API built with Node.js, Express.js and MongoDB.
+TaskFlow is a full-stack web application that helps users manage their daily tasks and organize them into projects. It provides secure authentication, task management, project management, and a responsive dashboard.
+
+## Live Deployment
+
+- **Frontend:** https://task-management-3-tau.vercel.app/
+- **Backend:** https://task-management-1-7gu7.onrender.com/
 
 ## Features
 
-- User registration and login
-- JWT-based authentication
-- Protected routes
-- Create new tasks
-- View all tasks
-- View individual task details
-- Edit existing tasks
-- Delete tasks
-- Task status management
-- Loading and error states
-- Responsive design
+### 1. User Authentication
+- User registration and login.
+- Secure password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API routes.
+- User-specific data access.
 
-## Technologies Used
+### 2. Task Management
+- Create new tasks.
+- View all tasks.
+- Update task details.
+- Delete tasks.
+- Track task status:
+  - Pending
+  - In Progress
+  - Completed
+- Associate tasks with projects.
 
-### Frontend
-- React.js
-- JavaScript
-- React Router DOM
-- HTML
-- CSS
-- Fetch API
+### 3. Project Management
+- Create new projects.
+- View all projects.
+- Update project details.
+- Delete projects.
+- Track project status:
+  - Active
+  - Completed
+  - On Hold
+- View tasks associated with each project.
+- Display task counts for projects.
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT Authentication
+### 4. User Profile Management
+- View user profile information.
+- Update user name and email.
+- Access profile through authenticated APIs.
 
-## Installation
+### 5. Dashboard
+- View task statistics.
+- Monitor task progress.
+- View project information.
+- Manage tasks and projects from the application.
 
-1. Clone this repository.
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React.js |
+| Build Tool | Vite |
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JWT |
+| Password Security | bcryptjs |
+| API | REST API |
+| Deployment | Vercel and Render |
+
+## Project Structure
+
+```text
+TaskFlow/
+│
+├── controllers/
+│   ├── authController.js
+│   ├── taskController.js
+│   ├── projectController.js
+│   └── userController.js
+│
+├── middleware/
+│   └── authMiddleware.js
+│
+├── models/
+│   ├── User.js
+│   ├── Task.js
+│   └── Project.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── taskRoutes.js
+│   ├── projectRoutes.js
+│   └── userRoutes.js
+│
+├── server.js
+│
+└── task-management-frontend/
+    ├── src/
+    ├── public/
+    ├── package.json
+    └── ...
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- MongoDB database
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
+cd TaskFlow
 ```
 
-2. Navigate to the frontend directory.
+Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual GitHub repository URL.
 
-```bash
-cd task-management-frontend
-```
-
-3. Install dependencies.
+### 2. Install Backend Dependencies
 
 ```bash
 npm install
 ```
 
-4. Create a `.env` file in the frontend root directory.
+### 3. Configure Backend Environment Variables
+
+Create a `.env` file in the backend directory.
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Use the exact variable names expected by your backend configuration.
+
+### 4. Start the Backend
+
+```bash
+npm run dev
+```
+
+Backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### 5. Install Frontend Dependencies
+
+```bash
+cd task-management-frontend
+npm install
+```
+
+### 6. Configure Frontend Environment Variables
+
+Create a `.env` file inside the frontend directory.
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-5. Start the development server.
+### 7. Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-6. Open the URL displayed in your terminal.
+Open the local URL provided by Vite, usually:
 
-## Backend Setup
-
-Start the backend separately.
-
-Configure its MongoDB connection and JWT secret in its `.env` file, then run:
-
-```bash
-npm install
-npm run dev
+```text
+http://localhost:5173
 ```
 
-Make sure the backend is running on port 5000.
+## API Documentation
 
-## Build
+All protected endpoints require JWT authentication.
 
-To create a production build:
+Authorization header:
 
-```bash
-npm run build
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
 ```
 
-## Author
+### Authentication APIs
 
-Abdul Aziz
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+
+### User APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/users/me` | Get current user profile |
+| PATCH | `/api/users/me` | Update user profile |
+
+### Project APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/projects` | Create a project |
+| GET | `/api/projects` | Get all user projects |
+| GET | `/api/projects/:id` | Get project details |
+| PUT | `/api/projects/:id` | Update a project |
+| DELETE | `/api/projects/:id` | Delete a project |
+
+### Task APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks` | Get all user tasks |
+| GET | `/api/tasks/:id` | Get task details |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### Filter Tasks by Project
+
+```http
+GET /api/tasks?projectId=PROJECT_ID
+```
+
+## Example API Requests
+
+### Create a Project
+
+**POST** `/api/projects`
+
+```json
+{
+  "name": "Website Redesign",
+  "description": "Redesign the company website",
+  "status": "active"
+}
+```
+
+### Create a Task
+
+**POST** `/api/tasks`
+
+```json
+{
+  "title": "Develop Homepage",
+  "description": "Create a responsive homepage",
+  "status": "pending",
+  "projectId": "PROJECT_ID"
+}
+```
+
+## Testing Checklist
+
+- User registration and login.
+- JWT authentication.
+- Access protected routes.
+- Retrieve and update user profile.
+- Create, view, update, and delete projects.
+- Create, view, update, and delete tasks.
+- Assign tasks to projects.
+- Filter tasks by project.
+- Verify user-specific data access.
+- Verify database persistence.
+- Test frontend and backend integration.
+- Verify deployed application functionality.
+
+## Deployment
+
+### Frontend – Vercel
+
+The frontend is deployed using Vercel.
+
+URL: https://task-management-3-tau.vercel.app/
+
+### Backend – Render
+
+The backend API is deployed using Render.
+
+URL: https://task-management-1-7gu7.onrender.com/
+
+Environment variables must be configured in the respective deployment platforms.
+
+## Security
+
+- Passwords are hashed before database storage.
+- JWT tokens protect private routes.
+- User data is scoped to the authenticated account.
+- Input validation is performed on API requests.
+- Sensitive environment variables are not committed to GitHub.
+
+## Future Enhancements
+
+- Task priorities and deadlines.
+- Advanced search and filtering.
+- Team collaboration.
+- Notifications and reminders.
+- Activity tracking.
+- Automated testing.
+
+## Conclusion
+
+TaskFlow demonstrates a full-stack task and project management application using React.js, Node.js, Express.js, and MongoDB. It provides user authentication, task management, project organization, and profile management through RESTful APIs.
+
+The application builds upon the existing WA-3 and WA-4 implementation and extends it with additional project and user management capabilities.
